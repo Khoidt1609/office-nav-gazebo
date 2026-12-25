@@ -15,6 +15,7 @@ class LaneController:
         self.progress = None
         self.stamp = None
         self.state = None
+        self.blocked = 0.0
 
     def observe(self, position, stamp):
         if not math.isfinite(position):
@@ -25,7 +26,7 @@ class LaneController:
         self.progress = self.sign*(position-self.origin)
         self.stamp = stamp
 
-    def step(self, now, dt, connected):
+    def step(self, now, dt, connected, robot=None):
         if not connected or self.stamp is None:
             return 0., 'WAIT_ODOM'
         if not -.2 <= now-self.stamp <= .65:
@@ -34,6 +35,19 @@ class LaneController:
         eps = .025
         q = length if self.progress >= length-eps else 0. if self.progress <= eps else self.progress
         speed = self.patrol.step(dt, q)
+        if speed and robot is not None:
+            pos = list(self.lane.start)
+            pos[self.axis] += self.sign*self.progress
+            dx, dy = robot[0]-pos[0], robot[1]-pos[1]
+            ahead = (dx, dy)[self.axis]*self.sign*speed > 0
+            if ahead and math.hypot(dx, dy) < self.lane.radius + 0.22 + 0.35:
+                self.blocked += dt
+                if self.blocked >= 2.0:
+                    self.patrol.direction *= -1   # quay đầu
+                    self.blocked = 0.0
+                return 0., 'YIELD'
+        if speed:
+            self.blocked = 0.0
         # Slow only at the endpoint, limiting numerical overshoot.
         if speed:
             remaining = length-self.progress if speed > 0 else self.progress
@@ -45,8 +59,12 @@ def main():
     from geometry_msgs.msg import Twist
     from nav_msgs.msg import Odometry
     from rclpy.qos import qos_profile_sensor_data
+    from rclpy.time import Time
+    from tf2_ros import Buffer, TransformListener, TransformException
     rclpy.init()
     node = rclpy.create_node('final_patrol_manager')
+    buffer = Buffer()
+    listener = TransformListener(buffer, node)
     controllers = [LaneController(s) for s in LANES]
     pubs = {}
     subs = []
@@ -76,9 +94,14 @@ def main():
             return
         dt=.05 if last is None else min(.2,now-last)
         last=now
+        try:
+            t = buffer.lookup_transform('map', 'base_link', Time()).transform.translation
+            robot = (t.x, t.y)
+        except TransformException:
+            robot = None
         for lane in controllers:
             pub=pubs[lane.lane.name]
-            v,state=lane.step(now,dt,pub.get_subscription_count()>0)
+            v,state=lane.step(now,dt,pub.get_subscription_count()>0,robot)
             msg=Twist()
             if lane.axis==0: msg.linear.x=v
             else: msg.linear.y=v

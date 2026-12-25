@@ -7,7 +7,7 @@ class Limits:
     max_linear: float = .26
     stop_distance: float = .42
     slow_distance: float = 1.20
-    half_width: float = .34
+    half_width: float = .22
     turn_stop_radius: float = .27
 
 @dataclass(frozen=True)
