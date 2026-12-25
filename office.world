@@ -1,0 +1,245 @@
+<?xml version="1.0" ?>
+<!-- Office world for the autonomous navigation project (12 m x 8 m).
+     Lobby at the bottom, meeting room A (top-left), room B (top-right),
+     service core in the middle. Doors are 1.2 m wide. -->
+<sdf version="1.6">
+  <world name="office">
+    <include><uri>model://sun</uri></include>
+    <include><uri>model://ground_plane</uri></include>
+
+    <physics type="ode">
+      <real_time_update_rate>1000.0</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <ode>
+        <solver>
+          <type>quick</type>
+          <iters>150</iters>
+          <precon_iters>0</precon_iters>
+          <sor>1.400000</sor>
+          <use_dynamic_moi_rescaling>1</use_dynamic_moi_rescaling>
+        </solver>
+        <constraints>
+          <cfm>0.00001</cfm>
+          <erp>0.2</erp>
+          <contact_max_correcting_vel>2000.000000</contact_max_correcting_vel>
+          <contact_surface_layer>0.01000</contact_surface_layer>
+        </constraints>
+      </ode>
+    </physics>
+
+    <gui fullscreen="0">
+      <camera name="user_camera">
+        <pose>0 0 15 0 1.5708 0</pose>
+        <view_controller>orbit</view_controller>
+        <projection_type>perspective</projection_type>
+      </camera>
+    </gui>
+
+    <model name="office_walls">
+      <static>true</static>
+      <link name="link">
+      <visual name="floor_vis">
+        <pose>0 0 0.005 0 0 0</pose>
+        <geometry><box><size>12 8 0.01</size></box></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/WoodFloor</name></script></material>
+      </visual>
+      <collision name="wall_bottom_col">
+        <pose>0.0 -4.0 1.25 0 0 0</pose>
+        <geometry><box><size>12.15 0.15 2.5</size></box></geometry>
+      </collision>
+      <visual name="wall_bottom_vis">
+        <pose>0.0 -4.0 1.25 0 0 0</pose>
+        <geometry><box><size>12.15 0.15 2.5</size></box></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+      </visual>
+      <collision name="wall_top_col">
+        <pose>0.0 4.0 1.25 0 0 0</pose>
+        <geometry><box><size>12.15 0.15 2.5</size></box></geometry>
+      </collision>
+      <visual name="wall_top_vis">
+        <pose>0.0 4.0 1.25 0 0 0</pose>
+        <geometry><box><size>12.15 0.15 2.5</size></box></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+      </visual>
+      <collision name="wall_left_col">
+        <pose>-6.0 0.0 1.25 0 0 0</pose>
+        <geometry><box><size>0.15 8.15 2.5</size></box></geometry>
+      </collision>
+      <visual name="wall_left_vis">
+        <pose>-6.0 0.0 1.25 0 0 0</pose>
+        <geometry><box><size>0.15 8.15 2.5</size></box></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+      </visual>
+      <collision name="wall_right_col">
+        <pose>6.0 0.0 1.25 0 0 0</pose>
+        <geometry><box><size>0.15 8.15 2.5</size></box></geometry>
+      </collision>
+      <visual name="wall_right_vis">
+        <pose>6.0 0.0 1.25 0 0 0</pose>
+        <geometry><box><size>0.15 8.15 2.5</size></box></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+      </visual>
+      <collision name="roomA_front_1_col">
+        <pose>-4.8 0.5 1.25 0 0 0</pose>
+        <geometry><box><size>2.4 0.15 2.5</size></box></geometry>
+      </collision>
+      <visual name="roomA_front_1_vis">
+        <pose>-4.8 0.5 1.25 0 0 0</pose>
+        <geometry><box><size>2.4 0.15 2.5</size></box></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+      </visual>
+      <collision name="roomA_front_2_col">
+        <pose>-1.7 0.5 1.25 0 0 0</pose>
+        <geometry><box><size>1.4 0.15 2.5</size></box></geometry>
+      </collision>
+      <visual name="roomA_front_2_vis">
+        <pose>-1.7 0.5 1.25 0 0 0</pose>
+        <geometry><box><size>1.4 0.15 2.5</size></box></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+      </visual>
+      <collision name="service_core_col">
+        <pose>0.0 2.25 1.25 0 0 0</pose>
+        <geometry><box><size>2.0 3.5 2.5</size></box></geometry>
+      </collision>
+      <visual name="service_core_vis">
+        <pose>0.0 2.25 1.25 0 0 0</pose>
+        <geometry><box><size>2.0 3.5 2.5</size></box></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+      </visual>
+      <collision name="roomB_front_1_col">
+        <pose>2.2 0.5 1.25 0 0 0</pose>
+        <geometry><box><size>2.4 0.15 2.5</size></box></geometry>
+      </collision>
+      <visual name="roomB_front_1_vis">
+        <pose>2.2 0.5 1.25 0 0 0</pose>
+        <geometry><box><size>2.4 0.15 2.5</size></box></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+      </visual>
+      <collision name="roomB_front_2_col">
+        <pose>5.3 0.5 1.25 0 0 0</pose>
+        <geometry><box><size>1.4 0.15 2.5</size></box></geometry>
+      </collision>
+      <visual name="roomB_front_2_vis">
+        <pose>5.3 0.5 1.25 0 0 0</pose>
+        <geometry><box><size>1.4 0.15 2.5</size></box></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+      </visual>
+      </link>
+    </model>
+
+    <model name="office_furniture">
+      <static>true</static>
+      <link name="link">
+      <collision name="desk_lobby_1_col">
+        <pose>-4.5 -2.0 0.375 0 0 0</pose>
+        <geometry><box><size>1.6 0.8 0.75</size></box></geometry>
+      </collision>
+      <visual name="desk_lobby_1_vis">
+        <pose>-4.5 -2.0 0.375 0 0 0</pose>
+        <geometry><box><size>1.6 0.8 0.75</size></box></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+      </visual>
+      <collision name="desk_lobby_2_col">
+        <pose>-2.1 -2.0 0.375 0 0 0</pose>
+        <geometry><box><size>1.6 0.8 0.75</size></box></geometry>
+      </collision>
+      <visual name="desk_lobby_2_vis">
+        <pose>-2.1 -2.0 0.375 0 0 0</pose>
+        <geometry><box><size>1.6 0.8 0.75</size></box></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+      </visual>
+      <collision name="cabinet_lobby_col">
+        <pose>5.6 -2.6 0.9 0 0 0</pose>
+        <geometry><box><size>0.5 1.6 1.8</size></box></geometry>
+      </collision>
+      <visual name="cabinet_lobby_vis">
+        <pose>5.6 -2.6 0.9 0 0 0</pose>
+        <geometry><box><size>0.5 1.6 1.8</size></box></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/DarkGrey</name></script></material>
+      </visual>
+      <collision name="desk_roomA_col">
+        <pose>-4.5 3.0 0.375 0 0 0</pose>
+        <geometry><box><size>1.6 0.8 0.75</size></box></geometry>
+      </collision>
+      <visual name="desk_roomA_vis">
+        <pose>-4.5 3.0 0.375 0 0 0</pose>
+        <geometry><box><size>1.6 0.8 0.75</size></box></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+      </visual>
+      <collision name="shelf_roomA_col">
+        <pose>-3.5 3.7 0.9 0 0 0</pose>
+        <geometry><box><size>2.5 0.4 1.8</size></box></geometry>
+      </collision>
+      <visual name="shelf_roomA_vis">
+        <pose>-3.5 3.7 0.9 0 0 0</pose>
+        <geometry><box><size>2.5 0.4 1.8</size></box></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/DarkGrey</name></script></material>
+      </visual>
+      <collision name="printer_roomA_col">
+        <pose>-1.6 1.2 0.45 0 0 0</pose>
+        <geometry><box><size>0.5 0.5 0.9</size></box></geometry>
+      </collision>
+      <visual name="printer_roomA_vis">
+        <pose>-1.6 1.2 0.45 0 0 0</pose>
+        <geometry><box><size>0.5 0.5 0.9</size></box></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Black</name></script></material>
+      </visual>
+      <collision name="desk_roomB_1_col">
+        <pose>2.6 2.8 0.375 0 0 0</pose>
+        <geometry><box><size>1.6 0.8 0.75</size></box></geometry>
+      </collision>
+      <visual name="desk_roomB_1_vis">
+        <pose>2.6 2.8 0.375 0 0 0</pose>
+        <geometry><box><size>1.6 0.8 0.75</size></box></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+      </visual>
+      <collision name="desk_roomB_2_col">
+        <pose>5.0 2.8 0.375 0 0 0</pose>
+        <geometry><box><size>1.6 0.8 0.75</size></box></geometry>
+      </collision>
+      <visual name="desk_roomB_2_vis">
+        <pose>5.0 2.8 0.375 0 0 0</pose>
+        <geometry><box><size>1.6 0.8 0.75</size></box></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+      </visual>
+      <collision name="cabinet_roomB_col">
+        <pose>1.4 1.5 0.9 0 0 0</pose>
+        <geometry><box><size>0.4 1.2 1.8</size></box></geometry>
+      </collision>
+      <visual name="cabinet_roomB_vis">
+        <pose>1.4 1.5 0.9 0 0 0</pose>
+        <geometry><box><size>0.4 1.2 1.8</size></box></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/DarkGrey</name></script></material>
+      </visual>
+      <collision name="pillar_col">
+        <pose>0.0 -1.5 1.25 0 0 0</pose>
+        <geometry><cylinder><radius>0.3</radius><length>2.5</length></cylinder></geometry>
+      </collision>
+      <visual name="pillar_vis">
+        <pose>0.0 -1.5 1.25 0 0 0</pose>
+        <geometry><cylinder><radius>0.3</radius><length>2.5</length></cylinder></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+      </visual>
+      <collision name="round_table_col">
+        <pose>3.0 -1.6 0.375 0 0 0</pose>
+        <geometry><cylinder><radius>0.6</radius><length>0.75</length></cylinder></geometry>
+      </collision>
+      <visual name="round_table_vis">
+        <pose>3.0 -1.6 0.375 0 0 0</pose>
+        <geometry><cylinder><radius>0.6</radius><length>0.75</length></cylinder></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+      </visual>
+      <collision name="plant_col">
+        <pose>-5.4 -3.4 0.5 0 0 0</pose>
+        <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+      </collision>
+      <visual name="plant_vis">
+        <pose>-5.4 -3.4 0.5 0 0 0</pose>
+        <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Green</name></script></material>
+      </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
